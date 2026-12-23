@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a101c">
+<title>For My Jaan ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap');
+:root{--wine:#45172b;--rose:#c85c78;--pink:#f4c6d0;--cream:#fff5ed;--gold:#d8ae78;--ink:#31131f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;background:#210d17;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+.scene{min-height:100svh;display:none;position:relative;isolation:isolate;overflow:hidden}
+.scene.active{display:grid;place-items:center}
+#intro{background:radial-gradient(ellipse at 50% 35%,#74324b 0,#3b1729 48%,#1d0b15 100%);padding:24px}
+.grain{position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.intro-wrap{text-align:center;z-index:2;width:min(100%,560px)}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#e7b8c5}
+.intro-title{font:clamp(42px,10vw,76px)/1.02 'Playfair Display',serif;margin:18px 0 12px}
+.intro-title em{font-family:'Great Vibes',cursive;color:#f3aabd;font-size:1.22em;font-weight:400}
+.intro-sub{font-size:13px;line-height:1.8;color:#e6cbd2;max-width:340px;margin:0 auto 32px}
+.envelope-button{position:relative;width:160px;height:112px;border:0;background:transparent;cursor:pointer;margin:4px auto 24px;display:block;filter:drop-shadow(0 16px 25px #09040a88);animation:float 3s ease-in-out infinite}
+.env-body{position:absolute;inset:25px 0 0;background:#e7b4bd;border-radius:5px;overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-body:before{left:0;border-width:60px 80px 0 0;border-color:#f2d4d5 transparent transparent transparent}
+.env-body:after{right:0;border-width:60px 0 0 80px;border-color:#d995a4 transparent transparent transparent}
+.env-flap{position:absolute;top:25px;left:0;width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-top:58px solid #f6dadd;transform-origin:top;z-index:3;transition:transform .65s}
+.seal{position:absolute;z-index:4;left:50%;top:63px;transform:translateX(-50%);width:31px;height:31px;border-radius:50%;background:#9d3d59;color:#ffe9e7;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 9px #78304755}
+.envelope-button.open .env-flap{transform:rotateX(180deg)}
+.open-hint{font-size:11px;letter-spacing:2px;color:#f0cbd2}
+#garden{background:radial-gradient(ellipse at 50% 0,#73384d,#321526 55%,#1b0a13);padding:70px 20px 90px;min-height:100svh}
+.garden-inner{width:min(100%,900px);text-align:center;z-index:2}
+.small-label{letter-spacing:3px;text-transform:uppercase;font-size:10px;color:#e6aebe}
+h1{font:clamp(43px,10vw,84px)/1.05 'Playfair Display',serif;margin:14px 0;color:#fff0ed}
+.script{font:clamp(37px,9vw,65px) 'Great Vibes',cursive;color:#f4aebf;margin:0 0 14px}
+.message{max-width:560px;margin:0 auto;color:#f0d9dc;font-size:14px;line-height:1.9}
+.rose-stage{height:clamp(220px,42vw,340px);position:relative;margin:16px auto 6px;width:min(100%,590px)}
+.rose{position:absolute;bottom:8%;left:50%;width:72px;height:72px;transform:translateX(-50%) scale(.1);opacity:0;animation:roseBloom 1.3s forwards;filter:drop-shadow(0 9px 10px #14071166)}
+.rose:nth-child(1){left:50%;bottom:23%;animation-delay:.15s;--s:1.18}
+.rose:nth-child(2){left:35%;bottom:17%;animation-delay:.55s;--s:.92}
+.rose:nth-child(3){left:65%;bottom:17%;animation-delay:.8s;--s:.92}
+.rose:nth-child(4){left:23%;bottom:6%;animation-delay:1.05s;--s:.72}
+.rose:nth-child(5){left:77%;bottom:6%;animation-delay:1.25s;--s:.72}
+@keyframes roseBloom{to{opacity:1;transform:translateX(-50%) scale(var(--s,1)) rotate(var(--r,0deg))}}
+.petal{position:absolute;left:50%;top:50%;width:29px;height:39px;border-radius:70% 30% 65% 35%;background:linear-gradient(145deg,#ffb6c6,#a92e54 75%);transform-origin:50% 95%;box-shadow:inset -4px -5px 9px #671b3b55}
+.petal:nth-child(1){transform:translate(-50%,-95%) rotate(0deg)}
+.petal:nth-child(2){transform:translate(-50%,-95%) rotate(60deg)}
+.petal:nth-child(3){transform:translate(-50%,-95%) rotate(120deg)}
+.petal:nth-child(4){transform:translate(-50%,-95%) rotate(180deg)}
+.petal:nth-child(5){transform:translate(-50%,-95%) rotate(240deg)}
+.petal:nth-child(6){transform:translate(-50%,-95%) rotate(300deg)}
+.rose-center{position:absolute;left:50%;top:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffcfbd,#a51e4a 70%);transform:translate(-50%,-50%);box-shadow:0 0 12px #ffb4c777}
+.stem{position:absolute;width:3px;height:90px;background:linear-gradient(#73946a,#294d3d);left:50%;top:60%;transform:rotate(5deg);border-radius:4px}
+.leaf{position:absolute;width:32px;height:15px;background:linear-gradient(130deg,#9bb18a,#345c48);border-radius:100% 0 100% 0;top:74%;left:51%;transform:rotate(-28deg)}
+.leaf.l2{left:43%;top:81%;transform:scaleX(-1) rotate(-24deg)}
+.rose-base{position:absolute;bottom:0;left:50%;width:190px;height:25px;transform:translateX(-50%);border-bottom:1px solid #c57c8d;border-radius:50%;opacity:.6}
+.card{margin:12px auto 0;padding:22px 24px;max-width:570px;border:1px solid #e5a7b755;background:linear-gradient(135deg,#ffffff12,#ffffff06);backdrop-filter:blur(12px);border-radius:18px;box-shadow:0 18px 55px #12060d33}
+.card p{margin:0;color:#f6e4e5;line-height:1.85;font-size:13px}
+.signature{font:34px 'Great Vibes',cursive;color:#f3aabd;margin-top:14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.action{border:1px solid #eab7c4;background:#f7d9df;color:#512034;padding:12px 20px;border-radius:999px;font-size:11px;letter-spacing:1px;cursor:pointer;transition:.25s}
+.action.secondary{background:transparent;color:#f7dce2}
+.action:active{transform:scale(.97)}
+#finale{background:radial-gradient(ellipse at 50% 40%,#7b3650,#2a1020 70%);padding:30px 20px;text-align:center}
+.finale-content{z-index:2;max-width:650px}
+.finale-heart{font-size:70px;color:#f3aabd;animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{50%{transform:scale(1.15)}}
+.finale-content h2{font:clamp(38px,9vw,70px) 'Playfair Display',serif;margin:12px 0}
+.finale-content p{font-size:14px;line-height:1.9;color:#f0d6dd}
+.petal-fall{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#f5a9bd;text-shadow:0 2px 5px #42152b88;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:.15}}
+.music{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;align-items:center;gap:9px;border:1px solid #e8b6c477;background:#351424dd;color:#ffeaf0;padding:10px 14px;border-radius:999px;backdrop-filter:blur(12px);font-size:11px}
+.music.show{display:flex}.music button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
+.music-bars{display:flex;align-items:center;gap:2px;height:16px}.music-bars i{display:block;width:2px;background:#f5aabd;border-radius:3px;height:5px}.music.playing i{animation:eq .55s ease-in-out infinite alternate}.music.playing i:nth-child(2){animation-delay:.2s}.music.playing i:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:15px}}
+@media(max-width:520px){#garden{padding:58px 15px 82px}.message{font-size:13px}.card{padding:18px 17px}.rose-stage{height:235px}.rose{width:61px;height:61px}.petal{width:25px;height:34px}.stem{height:75px}.music{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="intro" class="scene active">
+ <div class="grain"></div>
+ <div class="intro-wrap">
+  <div class="eyebrow">A little something made with love</div>
+  <div class="intro-title">For you,<br><em>meri Jaan</em></div>
+  <p class="intro-sub">Some moments deserve more than just a message. Open this little surprise…</p>
+  <button class="envelope-button" id="openBtn" aria-label="Open your birthday surprise">
+   <span class="env-body"></span><span class="env-flap"></span><span class="seal">♡</span>
+  </button>
+  <div class="open-hint">TAP TO OPEN YOUR SURPRISE</div>
+ </div>
+</section>
+
+<section id="garden" class="scene">
+ <div class="grain"></div>
+ <main class="garden-inner">
+  <div class="small-label">Today is all about you</div>
+  <h1>Happy Birthday</h1>
+  <div class="script">meri Jaan ♡</div>
+  <p class="message">If I could gather every beautiful thing in the world and put it into one day, I would still wish you a day as lovely as you make life feel. You deserve endless happiness, soft moments, and every little dream coming true.</p>
+  <div class="rose-stage" aria-label="A bouquet of blooming roses">
+   <div class="rose"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="rose-center"></span><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span></div>
+   <div class="rose"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="rose-center"></span><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span></div>
+   <div class="rose"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="rose-center"></span><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span></div>
+   <div class="rose"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="rose-center"></span><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span></div>
+   <div class="rose"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="rose-center"></span><span class="stem"></span><span class="leaf"></span><span class="leaf l2"></span></div>
+   <div class="rose-base"></div>
+  </div>
+  <div class="card">
+   <p>May this new year of your life bring you peaceful mornings, loud laughter, beautiful surprises, and people who remind you how special you are. Keep shining, always.</p>
+   <div class="signature">With all my love ♡</div>
+  </div>
+  <div class="actions">
+   <button class="action" id="wishBtn">ONE MORE WISH ✨</button>
+   <button class="action secondary" id="endBtn">A FINAL LITTLE SURPRISE</button>
+  </div>
+ </main>
+</section>
+
+<section id="finale" class="scene">
+ <div class="grain"></div>
+ <div class="finale-content">
+  <div class="finale-heart">♥</div>
+  <h2>You're one of a kind.</h2>
+  <p>Never forget how loved, valued, and wonderful you are.<br>Happy Birthday, meri Jaan. ♡</p>
+  <button class="action" id="againBtn">WATCH AGAIN</button>
+ </div>
+</section>
+
+<audio id="music" src="song.mp3" preload="auto" loop></audio>
+<div class="music" id="musicControl">
+ <div class="music-bars"><i></i><i></i><i></i></div>
+ <span id="musicLabel">Music</span>
+ <button id="musicToggle" aria-label="Pause or play music">Ⅱ</button>
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const music=document.getElementById('music');
+const control=document.getElementById('musicControl');
+const label=document.getElementById('musicLabel');
+function show(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));}
+function setPlaying(on){control.classList.toggle('playing',on);document.getElementById('musicToggle').textContent=on?'Ⅱ':'▶';label.textContent=on?'Now playing':'Music paused';}
+async function startMusic(){control.classList.add('show');try{await music.play();setPlaying(true)}catch(e){setPlaying(false);label.textContent='Tap ▶ for music'}}
+function petals(amount=24){for(let i=0;i<amount;i++){const p=document.createElement('span');p.className='petal-fall';p.textContent=Math.random()>.5?'♥':'✿';p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*17)+'px';p.style.animationDuration=(5+Math.random()*7)+'s';p.style.animationDelay=(Math.random()*2)+'s';p.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}}
+document.getElementById('openBtn').addEventListener('click',async function(){this.classList.add('open');await startMusic();setTimeout(()=>{show('garden');petals(34)},650)});
+document.getElementById('wishBtn').addEventListener('click',()=>{petals(38);const b=document.getElementById('wishBtn');b.textContent='WISHES ARE ON THEIR WAY ♡';setTimeout(()=>b.textContent='ONE MORE WISH ✨',2200)});
+document.getElementById('endBtn').addEventListener('click',()=>{show('finale');petals(50)});
+document.getElementById('againBtn').addEventListener('click',()=>{show('intro');document.getElementById('openBtn').classList.remove('open');});
+document.getElementById('musicToggle').addEventListener('click',async()=>{if(music.paused){try{await music.play();setPlaying(true)}catch(e){setPlaying(false)}}else{music.pause();setPlaying(false)}});
+let petalTimer=setInterval(()=>{if(document.getElementById('garden').classList.contains('active'))petals(2)},1100);
+</script>
+</body>
+</html>
