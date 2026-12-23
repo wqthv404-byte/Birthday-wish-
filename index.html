@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcebf0">
+<title>For Meri Jaan ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap');
+:root{--rose:#dc6686;--dark:#69283f;--blush:#f8dce4;--cream:#fffaf7}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:'DM Sans',sans-serif}
+body{overflow:hidden;background:var(--cream);color:var(--dark)}
+.screen{position:fixed;inset:0;display:none;overflow:hidden}
+.screen.active{display:flex}
+#start{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#fff 0,#fff5f5 48%,#f5dce4 100%);padding:24px}
+.start-inner{width:min(100%,430px);display:flex;flex-direction:column;align-items:center}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b17a8b}
+h1{font:clamp(43px,11vw,68px)/1.04 'Playfair Display',serif;margin:18px 0 4px;color:#78314b}
+.script{font:clamp(42px,11vw,65px) 'Great Vibes',cursive;color:#d45d80}
+.sub{font-size:13px;line-height:1.7;color:#987483;max-width:290px;margin:15px auto 25px}
+.start-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e98aa4,#c94c73);color:white;padding:15px 25px;box-shadow:0 12px 25px #c65a7b44;letter-spacing:1px;font-size:11px;font-weight:700}
+#arrow{align-items:center;justify-content:center;background:linear-gradient(155deg,#fff8f5,#f8e3e9);padding:20px}
+.arrow-card{width:min(100%,440px);height:min(88svh,760px);border:1px solid #edcbd4;border-radius:28px;background:#fffaf8e8;box-shadow:0 20px 55px #8b3c571c;display:flex;flex-direction:column;align-items:center;position:relative;padding:26px 17px 20px;overflow:hidden}
+.step{font-size:9px;letter-spacing:3px;color:#bd8294;text-transform:uppercase}
+.arrow-title{font:clamp(28px,7vw,39px) 'Playfair Display',serif;text-align:center;margin:12px 0 5px;color:#713047}
+.arrow-sub{font-size:12px;color:#a27b87;text-align:center;margin:0}
+.play-area{position:relative;width:100%;flex:1;min-height:270px;margin-top:8px;touch-action:none}
+.target{position:absolute;right:10%;top:15%;font-size:clamp(70px,20vw,100px);color:#e75f86;filter:drop-shadow(0 9px 12px #d65c7b44);animation:beat 1.3s infinite}
+.target:after{content:"";position:absolute;inset:-12px;border:1px solid #e9a8b955;border-radius:50%;animation:pulse 1.8s infinite}
+@keyframes beat{50%{transform:scale(1.08)}}@keyframes pulse{to{transform:scale(1.45);opacity:0}}
+.arrow-svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#arrowGroup{cursor:grab;touch-action:none}
+#arrowGroup:active{cursor:grabbing}
+.bow{fill:none;stroke:#a65e70;stroke-width:4;stroke-linecap:round}
+.string{stroke:#c49aa4;stroke-width:1.5}
+.shaft{stroke:#8a554a;stroke-width:4;stroke-linecap:round}.tip{fill:#b76c5e}.feather{fill:#d87b96}
+.pull-note{font-size:10px;letter-spacing:1.5px;color:#b27d8d;margin-top:-4px}
+.bottom-hint{font-size:10px;color:#b48c98;margin-top:14px}
+#birthday{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#f98fac,#d93c73 62%,#a92557);color:white;padding:22px}
+.bday-content{animation:rise 1.2s both;z-index:2}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.bday-small{font-size:10px;letter-spacing:4px}
+.bday-title{font:clamp(52px,14vw,88px)/.98 'Playfair Display',serif;margin:22px 0;text-shadow:0 8px 25px #8d174b55}
+.bday-name{font:clamp(42px,11vw,70px) 'Great Vibes',cursive;color:#ffe5eb}
+.bday-note{font-size:12px;letter-spacing:2px;margin-top:27px}
+#tree{align-items:center;justify-content:center;text-align:center;background:linear-gradient(#fffaf7,#fae8ed);padding:20px}
+.tree-inner{width:min(100%,480px);height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 0 26px}
+.tree-heading{font:clamp(29px,7vw,43px) 'Playfair Display',serif;color:#853a55;margin:12px 0 0}
+.tree-svg{width:min(88vw,410px);height:min(62svh,510px);overflow:visible}
+.trunk{fill:none;stroke:#795044;stroke-width:8;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 2.1s .3s forwards}
+.branch{fill:none;stroke:#795044;stroke-width:5;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150;animation:draw 1.4s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.blossom{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .65s forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.tree-caption{font:clamp(34px,9vw,54px) 'Great Vibes',cursive;color:#ce5478;margin:0}
+.tree-sub{font-size:11px;color:#a47787;margin:5px 0 0}
+#music{position:fixed;display:none}
+.music-pill{position:fixed;z-index:10;right:12px;top:max(12px,env(safe-area-inset-top));display:none;background:#fffaf0eF;border:1px solid #e7c2cc;border-radius:99px;padding:8px 11px;color:#85435a;font-size:10px;align-items:center;gap:7px;box-shadow:0 5px 18px #6d30401c}
+.music-pill.show{display:flex}.music-pill button{border:0;background:#f5dce4;color:#85435a;border-radius:50%;width:25px;height:25px}
+.petal{position:fixed;z-index:8;top:-25px;color:#e77998;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(550deg);opacity:0}}
+#hitFlash{position:fixed;inset:0;background:white;opacity:0;pointer-events:none;z-index:9}
+@media(max-height:650px){.arrow-card{height:94svh;padding-top:16px}.play-area{min-height:220px}.arrow-title{margin:8px 0 3px}.tree-svg{height:55svh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<section class="screen active" id="start">
+ <div class="start-inner">
+  <div class="kicker">a tiny surprise, made for you</div>
+  <h1>For someone<br>special</h1>
+  <div class="script">meri Jaan ♡</div>
+  <p class="sub">A little birthday moment is waiting. Turn the music on and let the surprise begin.</p>
+  <button class="start-btn" id="begin">LET THE MAGIC BEGIN ♡</button>
+ </div>
+</section>
+<section class="screen" id="arrow">
+ <div class="arrow-card">
+  <div class="step">01 — make a wish</div>
+  <div class="arrow-title">Aim for the heart</div>
+  <p class="arrow-sub">Pull the arrow back, then release it.</p>
+  <div class="play-area" id="playArea">
+   <div class="target" id="target">♥</div>
+   <svg class="arrow-svg" id="svg" viewBox="0 0 360 470" preserveAspectRatio="none">
+    <path class="bow" d="M72 245 Q12 345 72 440"/>
+    <line class="string" id="string" x1="72" y1="245" x2="72" y2="440"/>
+    <g id="arrowGroup" transform="translate(72 342) rotate(-25)">
+     <line class="shaft" x1="-5" y1="0" x2="130" y2="0"/><path class="tip" d="M130 0 L111 -9 L116 0 L111 9 Z"/>
+     <path class="feather" d="M-5 0 L-26 -13 L-20 0 L-26 13 Z"/>
+    </g>
+   </svg>
+  </div>
+  <div class="pull-note">↙ DRAG THE ARROW BACK</div>
+  <div class="bottom-hint">A little courage. One perfect wish.</div>
+ </div>
+</section>
+<section class="screen" id="birthday">
+ <div class="bday-content">
+  <div class="bday-small">A WISH FROM THE HEART</div>
+  <div class="bday-title">Happy<br>Birthday</div>
+  <div class="bday-name">meri Jaan ♡</div>
+  <div class="bday-note">TODAY, THE WORLD CELEBRATES YOU</div>
+ </div>
+</section>
+<section class="screen" id="tree">
+ <div class="tree-inner">
+  <div class="tree-heading">May your wishes bloom</div>
+  <svg class="tree-svg" viewBox="0 0 420 520">
+   <path class="trunk" d="M210 500 C205 420 215 340 210 260 C208 210 210 175 210 130"/>
+   <path class="branch" d="M210 360 C170 330 135 285 105 235 M210 325 C255 290 280 245 315 205 M210 270 C175 235 170 190 160 155 M210 250 C245 220 255 175 265 140 M210 405 C160 385 125 360 85 330 M210 390 C260 365 300 340 340 305"/>
+   <g id="blossoms"></g>
+  </svg>
+  <div><p class="tree-caption">Happy Birthday, meri Jaan ♡</p><p class="tree-sub">May every beautiful dream find its way to you.</p></div>
+ </div>
+</section>
+<video id="song" src="song.mp4" preload="auto" loop playsinline></video>
+<div class="music-pill" id="musicPill"><span id="musicStatus">♫ Your song</span><button id="musicToggle">Ⅱ</button></div>
+<div id="hitFlash"></div>
+<script>
+const screens=[...document.querySelectorAll('.screen')],song=document.getElementById('song'),pill=document.getElementById('musicPill');
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id))}
+async function playMusic(){pill.classList.add('show');try{await song.play();document.getElementById('musicStatus').textContent='♫ Playing';document.getElementById('musicToggle').textContent='Ⅱ'}catch(e){document.getElementById('musicStatus').textContent='Tap ▶ for music';document.getElementById('musicToggle').textContent='▶'}}
+document.getElementById('begin').addEventListener('click',()=>{playMusic();show('arrow')});
+// Try autoplay on page load. Browsers may block it; first button tap is the reliable fallback.
+window.addEventListener('load',()=>{song.play().then(()=>{pill.classList.add('show');document.getElementById('musicStatus').textContent='♫ Playing'}).catch(()=>{})});
+document.getElementById('musicToggle').addEventListener('click',()=>{if(song.paused)playMusic();else{song.pause();document.getElementById('musicStatus').textContent='♫ Paused';document.getElementById('musicToggle').textContent='▶'}});
+const svg=document.getElementById('svg'),arrow=document.getElementById('arrowGroup'),line=document.getElementById('string'),start={x:72,y:342};let drag=false,used=false;
+function point(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*360,y:(e.clientY-r.top)/r.height*470}}
+function move(p){let dx=p.x-start.x,dy=p.y-start.y,d=Math.min(78,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);let x=start.x+Math.cos(a)*d,y=start.y+Math.sin(a)*d;arrow.setAttribute('transform',`translate(${x} ${y}) rotate(${a*180/Math.PI})`);line.setAttribute('x2',x);line.setAttribute('y2',y)}
+arrow.addEventListener('pointerdown',e=>{if(used)return;drag=true;arrow.setPointerCapture(e.pointerId);move(point(e))});
+arrow.addEventListener('pointermove',e=>{if(drag)move(point(e))});
+arrow.addEventListener('pointerup',()=>{if(!drag)return;drag=false;used=true;fire()});
+function fire(){const t=document.getElementById('target'),r=t.getBoundingClientRect(),s=svg.getBoundingClientRect(),x=(r.left+r.width/2-s.left)/s.width*360,y=(r.top+r.height/2-s.top)/s.height*470;arrow.style.transition='transform .55s cubic-bezier(.2,.8,.2,1)';arrow.setAttribute('transform',`translate(${x-12} ${y}) rotate(-15)`);line.setAttribute('x2',72);line.setAttribute('y2',342);setTimeout(()=>{document.getElementById('hitFlash').animate([{opacity:0},{opacity:.95},{opacity:0}],{duration:600});t.animate([{transform:'scale(1)'},{transform:'scale(1.45)',opacity:1},{transform:'scale(0)',opacity:0}],{duration:500,fill:'forwards'});setTimeout(()=>{show('birthday');setTimeout(()=>{show('tree');makeBlossoms();rain(28)},3000)},600)},550)}
+function makeBlossoms(){let g=document.getElementById('blossoms');if(g.childNodes.length)return;let pts=[[105,235],[135,205],[160,155],[190,185],[220,130],[265,140],[290,180],[315,205],[85,330],[125,300],[165,270],[205,235],[245,255],[285,275],[340,305],[150,350],[205,320],[260,345],[300,220],[230,180],[180,220],[330,260],[110,280],[275,210],[205,150],[240,200],[155,300],[285,320]];pts.forEach(([x,y],i)=>{let t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',i%4===0?'27':'21');t.setAttribute('fill',['#e97899','#f3b2c1','#d9507b','#f7c6d0'][i%4]);t.setAttribute('class','blossom');t.style.animationDelay=(i*.045)+'s';t.textContent='♥';g.appendChild(t)})}
+function rain(n){for(let i=0;i<n;i++){let p=document.createElement('span');p.className='petal';p.textContent=Math.random()>.4?'✿':'♥';p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*17)+'px';p.style.animationDuration=(5+Math.random()*5)+'s';p.style.animationDelay=Math.random()*1.5+'s';p.style.setProperty('--dx',(Math.random()*130-65)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),12000)}}
+</script>
+</body>
+</html>
